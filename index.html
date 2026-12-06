@@ -1,91 +1,266 @@
 
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PROJECT ROZĖ | Everyday Luxury</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT ROZÉ | Everyday Luxury</title>
 
-  <style>
-   .goat-logo {
-    width: 150px;
-    height: auto;
-    display: block;
-    margin: 0 auto 20px;
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-  </style>
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #f3eee5;
+  font-family: Georgia, serif;
+}
+
+header {
+  text-align: center;
+  padding: 45px 20px 30px;
+}
+
+.goat-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+h1 {
+  font-size: 42px;
+  letter-spacing: 12px;
+  font-weight: normal;
+}
+
+.tagline {
+  margin-top: 12px;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px;
+  border-top: 1px solid #38332c;
+  border-bottom: 1px solid #38332c;
+}
+
+nav a {
+  color: #f3eee5;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+nav a:hover {
+  color: #c5a875;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h2 {
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: 5px;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: #c8c0b5;
+  letter-spacing: 2px;
+}
+
+section {
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 5px;
+  margin-bottom: 40px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  justify-content: center;
+  gap: 35px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.product {
+  text-align: center;
+}
+
+.product img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #171717;
+}
+
+.product h3 {
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.product p {
+  margin-top: 10px;
+  color: #c5a875;
+}
+
+.about {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.9;
+  color: #d0c9bf;
+}
+
+.contact a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: 1px solid #c5a875;
+  color: #f3eee5;
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.contact a:hover {
+  background: #c5a875;
+  color: #080808;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #38332c;
+  color: #9c9489;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 29px;
+    letter-spacing: 7px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  nav {
+    gap: 18px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
+<header>
+  <img src="project-roze-logo.webp"
+       alt="PROJECT ROZÉ geitenlogo"
+       class="goat-logo">
 
-    <!-- PROJECT ROZĖ GOAT SYMBOL -->
-    <img src="project-roze-logo.webp"
-     alt="PROJECT ROZÉ geitenlogo"
-     class="goat-logo">
+  <h1>PROJECT ROZÉ</h1>
+  <p class="tagline">EVERYDAY LUXURY.</p>
+</header>
 
-    <h1>PROJECT ROZĖ</h1>
-    <p>EVERYDAY LUXURY.</p>
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#shop">SHOP</a>
+  <a href="#about">ABOUT US</a>
+  <a href="#contact">CONTACT</a>
+</nav>
 
-  </header>
+<div class="hero" id="home">
+  <h2>EVERYDAY LUXURY</h2>
+  <p>Timeless essentials. Refined simplicity.</p>
+</div>
 
-  <nav>
-    <a href="#">HOME</a>
-    <a href="#shop">SHOP</a>
-    <a href="#about">ABOUT US</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
+<section id="shop">
+  <h2 class="section-title">OUR COLLECTION</h2>
 
-  <section class="hero">
-    <h2>EVERYDAY LUXURY.</h2>
-    <p>Timeless essentials. Designed for everyday.</p>
-    <a href="#shop" class="button">
-      DISCOVER THE COLLECTION
-    </a>
-  </section>
+  <div class="products">
 
-  <section class="section" id="shop">
-    <h2>THE CARDHOLDER COLLECTION</h2>
-    <p>Our first collection is coming soon.</p>
-  </section>
+    <div class="product">
+      <img src="cardholder-black.jpg"
+           alt="Black Cardholder">
+      <h3>BLACK CARDHOLDER</h3>
+      <p>€19,95</p>
+    </div>
 
-  <section class="section" id="about">
-    <h2>ABOUT PROJECT ROZĖ</h2>
+    <div class="product">
+      <img src="cardholder-brown.jpg"
+           alt="Brown Cardholder">
+      <h3>BROWN CARDHOLDER</h3>
+      <p>€19,95</p>
+    </div>
 
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">ABOUT PROJECT ROZÉ</h2>
+
+  <div class="about">
     <p>
-      PROJECT ROZĖ is a small, independent business
+      PROJECT ROZÉ is a small, independent business
       built with passion and ambition.
-
       Our goal is to bring a touch of everyday luxury
-      into your life through timeless and elegant
-      essentials.
+      into your life through timeless and elegant essentials.
+    </p>
 
+    <p style="margin-top:20px;">
       As a small business, every customer matters to us.
       We always do our best to offer our customers
       the best possible experience and service.
-
       Thank you for being part of our journey.
     </p>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="contact">
-    <h2>GET IN TOUCH</h2>
-    <p>
-      Have a question? We would love to hear from you.
-    </p>
+<section id="contact" class="contact">
+  <h2 class="section-title">CONTACT</h2>
 
-    <a class="button"
-       href="mailto:projectrozemarketing@gmail.com">
-       CONTACT US
-    </a>
+  <p>Questions? We would love to hear from you.</p>
 
-    <p>projectrozemarketing@gmail.com</p>
-  </section>
+  <a href="mailto:projectrozemarketing@gmail.com">
+    CONTACT US
+  </a>
 
-  <footer>
-    PROJECT ROZĖ · EVERYDAY LUXURY
-  </footer>
+  <p style="margin-top:20px;">
+    projectrozemarketing@gmail.com
+  </p>
+</section>
+
+<footer>
+  PROJECT ROZÉ · EVERYDAY LUXURY.
+</footer>
 
 </body>
 </html>
