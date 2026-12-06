@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +141,7 @@ section {
   letter-spacing: 2px;
 }
 
-/* FULL PRODUCT PAGE */
+/* PRODUCT PAGE */
 
 #product-page {
   display: none;
@@ -195,6 +194,7 @@ section {
   display: flex;
   gap: 12px;
   margin-top: 30px;
+  flex-wrap: wrap;
 }
 
 .view-buttons button {
@@ -211,6 +211,79 @@ section {
 .view-buttons button:hover {
   background: #c5a875;
   color: #080808;
+}
+
+/* PRE-ORDER FORM */
+
+.order-section {
+  max-width: 650px;
+  margin: 55px auto 0;
+  padding: 35px;
+  border: 1px solid #39342e;
+  text-align: left;
+}
+
+.order-section h3 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.order-section > p {
+  text-align: center;
+  color: #c9c1b6;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.order-form label {
+  display: block;
+  color: #d6b1bd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 18px 0 8px;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  padding: 13px;
+  background: #111;
+  border: 1px solid #51483d;
+  color: #f3eee5;
+  font: 14px Georgia, serif;
+}
+
+.order-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.order-form button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  background: #c5a875;
+  border: 1px solid #c5a875;
+  color: #080808;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.order-form button:hover {
+  background: transparent;
+  color: #f3eee5;
+}
+
+.order-note {
+  margin-top: 15px;
+  font-size: 11px !important;
+  color: #aaa !important;
 }
 
 /* ABOUT */
@@ -252,6 +325,8 @@ footer {
   letter-spacing: 3px;
 }
 
+/* MOBILE */
+
 @media (max-width: 650px) {
   header h1 {
     font-size: 27px;
@@ -272,6 +347,8 @@ footer {
   .view-buttons { justify-content: center; }
 
   .product-detail-image { max-height: 380px; }
+
+  .order-section { padding: 22px 16px; }
 }
 </style>
 </head>
@@ -338,6 +415,7 @@ footer {
         bring a touch of everyday luxury into your life
         through timeless and elegant essentials.
       </p>
+
       <p style="margin-top:20px;">
         As a small business, every customer matters to us.
         We always do our best to offer our customers
@@ -356,7 +434,7 @@ footer {
 
 </main>
 
-<!-- FULL PRODUCT PAGE -->
+<!-- PRODUCT PAGE -->
 
 <div id="product-page">
 
@@ -389,10 +467,94 @@ footer {
                 onclick="showSide('back')">
           BACK
         </button>
+
+        <button type="button"
+                onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+          ORDER NOW
+        </button>
       </div>
     </div>
 
   </div>
+
+  <!-- PRE-ORDER FORM -->
+
+  <section class="order-section" id="order">
+    <h3>RESERVE YOUR PRE-ORDER</h3>
+
+    <p>
+      Reserve your PROJECT ROZÉ cardholder before the drop.
+      No payment is required now. We will email you when
+      the collection drops with the next steps to confirm and pay.
+    </p>
+
+    <form class="order-form"
+          action="https://formsubmit.co/projectrozemarketing@gmail.com"
+          method="POST">
+
+      <input type="hidden"
+             name="_subject"
+             value="New PROJECT ROZÉ pre-order reservation">
+
+      <input type="hidden" name="_template" value="table">
+
+      <input type="text"
+             name="_honey"
+             style="display:none"
+             tabindex="-1"
+             autocomplete="off">
+
+      <input type="hidden"
+             id="order-product"
+             name="product"
+             value="BLACK ROZÉ">
+
+      <input type="hidden"
+             id="order-colour"
+             name="colour"
+             value="Black">
+
+      <label for="customer-name">NAME</label>
+      <input id="customer-name"
+             type="text"
+             name="name"
+             autocomplete="name"
+             required>
+
+      <label for="customer-email">EMAIL ADDRESS</label>
+      <input id="customer-email"
+             type="email"
+             name="email"
+             autocomplete="email"
+             required>
+
+      <label for="order-quantity">QUANTITY</label>
+      <select id="order-quantity" name="quantity" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <label for="order-notes">EXTRA NOTES (OPTIONAL)</label>
+      <textarea id="order-notes"
+                name="notes"
+                placeholder="Any additional information?"></textarea>
+
+      <button type="submit">RESERVE MY PRE-ORDER</button>
+
+      <p class="order-note">
+        No payment is taken now. This is a reservation request,
+        not a confirmed purchase. When the drop is ready,
+        we will email you to confirm availability, delivery
+        details and how to pay. Your reservation does not
+        guarantee stock.
+      </p>
+
+    </form>
+  </section>
+
 </div>
 
 <footer>
@@ -407,12 +569,14 @@ const products = {
     back: "black-back.jpg",
     price: "€19,95"
   },
+
   grey: {
     name: "GREY ROZÉ",
     front: "grey-front.jpg",
     back: "grey-back.jpg",
     price: "€19,95"
   },
+
   blue: {
     name: "BLUE ROZÉ",
     front: "blue-front.jpg",
@@ -437,8 +601,19 @@ function openProduct(color) {
 
   showSide("front");
 
+  document.getElementById("order-product").value =
+    products[color].name;
+
+  document.getElementById("order-colour").value =
+    color.charAt(0).toUpperCase() + color.slice(1);
+
   window.scrollTo(0, 0);
-  history.pushState({ page: "product", color: color }, "", "#" + color);
+
+  history.pushState(
+    { page: "product", color: color },
+    "",
+    "#" + color
+  );
 }
 
 function showSide(side) {
@@ -459,6 +634,7 @@ function showSide(side) {
 function showHome() {
   document.getElementById("product-page").style.display = "none";
   document.getElementById("home-page").style.display = "block";
+
   window.scrollTo(0, 0);
 }
 
