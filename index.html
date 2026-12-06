@@ -1,16 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>PROJECT ROZÉ | Everyday Luxury</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
@@ -23,71 +24,80 @@ body {
   font-family: Georgia, serif;
 }
 
+/* HEADER */
+
 header {
   text-align: center;
-  padding: 45px 20px 30px;
+  padding: 45px 20px 35px;
 }
 
 .goat-logo {
-  width: 110px;
-  height: 110px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 18px;
+  margin: 0 auto 20px;
 }
 
-h1 {
-  font-size: 42px;
-  letter-spacing: 12px;
+header h1 {
+  font-size: 38px;
   font-weight: normal;
+  letter-spacing: 10px;
 }
 
 .tagline {
-  margin-top: 12px;
+  margin-top: 15px;
+  font-size: 11px;
   letter-spacing: 5px;
-  font-size: 12px;
 }
+
+/* NAVIGATION */
 
 nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 30px;
+  gap: 35px;
   padding: 20px;
-  border-top: 1px solid #38332c;
-  border-bottom: 1px solid #38332c;
+  border-top: 1px solid #39342e;
+  border-bottom: 1px solid #39342e;
 }
 
 nav a {
   color: #f3eee5;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
 nav a:hover {
-  color: #c5a875;
+  color: #d6b1bd;
 }
+
+/* HERO */
 
 .hero {
   text-align: center;
-  padding: 100px 20px;
+  padding: 110px 20px;
 }
 
 .hero h2 {
-  font-size: 38px;
+  font-size: 36px;
   font-weight: normal;
   letter-spacing: 5px;
 }
 
 .hero p {
   margin-top: 20px;
-  color: #c8c0b5;
+  color: #c9c1b6;
   letter-spacing: 2px;
+  font-size: 13px;
 }
 
+/* SECTIONS */
+
 section {
-  padding: 65px 20px;
+  padding: 70px 20px;
   text-align: center;
 }
 
@@ -95,12 +105,17 @@ section {
   font-size: 27px;
   font-weight: normal;
   letter-spacing: 5px;
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
+
+/* PRODUCTS */
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 280px)
+  );
   justify-content: center;
   gap: 35px;
   max-width: 1000px;
@@ -108,32 +123,137 @@ section {
 }
 
 .product {
+  cursor: pointer;
   text-align: center;
 }
 
 .product img {
   width: 100%;
-  height: 280px;
-  object-fit: cover;
-  background: #171717;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #111;
+  transition: opacity 0.3s;
+}
+
+.product:hover img {
+  opacity: 0.82;
 }
 
 .product h3 {
-  margin-top: 18px;
-  font-size: 17px;
+  margin-top: 20px;
+  font-size: 16px;
   font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.product .price {
+  margin-top: 12px;
+  color: #d6b1bd;
+  font-size: 16px;
+}
+
+.view-product {
+  display: inline-block;
+  margin-top: 15px;
+  color: #c5a875;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
-.product p {
-  margin-top: 10px;
-  color: #c5a875;
+/* PRODUCT WINDOW */
+
+.product-view {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.94);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
 }
 
-.about {
-  max-width: 700px;
+.product-popup {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: #111;
+  border: 1px solid #39342e;
+  padding: 35px 22px;
+  text-align: center;
   margin: auto;
+}
+
+.product-popup h2 {
+  font-size: 24px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.detail-image {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  background: #171717;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.view-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.view-buttons button {
+  background: transparent;
+  border: 1px solid #c5a875;
+  color: #f3eee5;
+  padding: 12px 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.view-buttons button.active,
+.view-buttons button:hover {
+  background: #c5a875;
+  color: #080808;
+}
+
+.popup-price {
+  color: #d6b1bd;
+  font-size: 19px;
+  margin-top: 12px;
+}
+
+/* ABOUT */
+
+.about {
+  max-width: 680px;
+  margin: auto;
+  color: #d0c9bf;
   line-height: 1.9;
+  font-size: 15px;
+}
+
+/* CONTACT */
+
+.contact p {
   color: #d0c9bf;
 }
 
@@ -145,7 +265,7 @@ section {
   color: #f3eee5;
   text-decoration: none;
   letter-spacing: 2px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .contact a:hover {
@@ -153,27 +273,35 @@ section {
   color: #080808;
 }
 
+/* FOOTER */
+
 footer {
   text-align: center;
   padding: 30px 15px;
-  border-top: 1px solid #38332c;
+  border-top: 1px solid #39342e;
   color: #9c9489;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
+/* MOBILE */
+
 @media (max-width: 500px) {
-  h1 {
-    font-size: 29px;
-    letter-spacing: 7px;
+  header h1 {
+    font-size: 27px;
+    letter-spacing: 6px;
   }
 
   .hero h2 {
-    font-size: 28px;
+    font-size: 27px;
   }
 
   nav {
-    gap: 18px;
+    gap: 20px;
+  }
+
+  .detail-image {
+    height: 260px;
   }
 }
 </style>
@@ -182,9 +310,11 @@ footer {
 <body>
 
 <header>
-  <img src="project-roze-logo.webp"
-       alt="PROJECT ROZÉ geitenlogo"
-       class="goat-logo">
+  <img
+    src="project-roze-logo.webp"
+    alt="PROJECT ROZÉ geit"
+    class="goat-logo"
+  >
 
   <h1>PROJECT ROZÉ</h1>
   <p class="tagline">EVERYDAY LUXURY.</p>
@@ -202,32 +332,90 @@ footer {
   <p>Timeless essentials. Refined simplicity.</p>
 </div>
 
+<!-- SHOP -->
+
 <section id="shop">
+
   <h2 class="section-title">OUR COLLECTION</h2>
 
   <div class="products">
 
-    <div class="product">
-      <img src="cardholder-black.jpg"
-           alt="Black Cardholder">
-      <h3>BLACK CARDHOLDER</h3>
-      <p>€19,95</p>
+    <div class="product" onclick="openProduct('black')">
+      <img src="black-front.jpg" alt="Black Rosé">
+      <h3>BLACK ROZÉ</h3>
+      <p class="price">€19,95</p>
+      <span class="view-product">VIEW PRODUCT</span>
     </div>
 
-    <div class="product">
-      <img src="cardholder-brown.jpg"
-           alt="Brown Cardholder">
-      <h3>BROWN CARDHOLDER</h3>
-      <p>€19,95</p>
+    <div class="product" onclick="openProduct('grey')">
+      <img src="grey-front.jpg" alt="Grey Rosé">
+      <h3>GREY ROZÉ</h3>
+      <p class="price">€19,95</p>
+      <span class="view-product">VIEW PRODUCT</span>
+    </div>
+
+    <div class="product" onclick="openProduct('blue')">
+      <img src="blue-front.jpg" alt="Blue Rosé">
+      <h3>BLUE ROZÉ</h3>
+      <p class="price">€19,95</p>
+      <span class="view-product">VIEW PRODUCT</span>
     </div>
 
   </div>
 </section>
 
+<!-- PRODUCT DETAILS -->
+
+<div
+  id="product-view"
+  class="product-view"
+  onclick="closeOutside(event)"
+>
+  <div class="product-popup">
+
+    <button class="close" onclick="closeProduct()">×</button>
+
+    <h2 id="product-name">BLACK ROZÉ</h2>
+
+    <img
+      id="detail-image"
+      class="detail-image"
+      src="black-front.jpg"
+      alt="Productfoto"
+    >
+
+    <div class="view-buttons">
+
+      <button
+        id="front-button"
+        class="active"
+        onclick="showSide('front')"
+      >
+        VOORKANT
+      </button>
+
+      <button
+        id="back-button"
+        onclick="showSide('back')"
+      >
+        BINNENKANT
+      </button>
+
+    </div>
+
+    <p class="popup-price" id="product-price">€19,95</p>
+
+  </div>
+</div>
+
+<!-- ABOUT US -->
+
 <section id="about">
+
   <h2 class="section-title">ABOUT PROJECT ROZÉ</h2>
 
   <div class="about">
+
     <p>
       PROJECT ROZÉ is a small, independent business
       built with passion and ambition.
@@ -241,10 +429,15 @@ footer {
       the best possible experience and service.
       Thank you for being part of our journey.
     </p>
+
   </div>
+
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact" class="contact">
+
   <h2 class="section-title">CONTACT</h2>
 
   <p>Questions? We would love to hear from you.</p>
@@ -256,11 +449,102 @@ footer {
   <p style="margin-top:20px;">
     projectrozemarketing@gmail.com
   </p>
+
 </section>
 
 <footer>
   PROJECT ROZÉ · EVERYDAY LUXURY.
 </footer>
+
+<script>
+
+const products = {
+
+  black: {
+    name: "BLACK ROZÉ",
+    front: "black-front.jpg",
+    back: "black-back.jpg",
+    price: "€19,95"
+  },
+
+  grey: {
+    name: "GREY ROZÉ",
+    front: "grey-front.jpg",
+    back: "grey-back.jpg",
+    price: "€19,95"
+  },
+
+  blue: {
+    name: "BLUE ROZÉ",
+    front: "blue-front.jpg",
+    back: "blue-back.jpg",
+    price: "€19,95"
+  }
+
+};
+
+let selectedProduct = "black";
+
+function openProduct(color) {
+
+  selectedProduct = color;
+
+  document.getElementById("product-name").textContent =
+    products[color].name;
+
+  document.getElementById("product-price").textContent =
+    products[color].price;
+
+  showSide("front");
+
+  document.getElementById("product-view").style.display =
+    "flex";
+
+}
+
+function showSide(side) {
+
+  const product = products[selectedProduct];
+
+  document.getElementById("detail-image").src =
+    product[side];
+
+  document.getElementById("front-button").classList.toggle(
+    "active",
+    side === "front"
+  );
+
+  document.getElementById("back-button").classList.toggle(
+    "active",
+    side === "back"
+  );
+
+}
+
+function closeProduct() {
+
+  document.getElementById("product-view").style.display =
+    "none";
+
+}
+
+function closeOutside(event) {
+
+  if (event.target.id === "product-view") {
+    closeProduct();
+  }
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeProduct();
+  }
+
+});
+
+</script>
 
 </body>
 </html>
