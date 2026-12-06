@@ -1,10 +1,9 @@
 
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>PROJECT ROZÉ | Everyday Luxury</title>
 
 <style>
@@ -14,17 +13,13 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: #080808;
   color: #f3eee5;
   font-family: Georgia, serif;
 }
-
-/* HEADER */
 
 header {
   text-align: center;
@@ -51,8 +46,6 @@ header h1 {
   letter-spacing: 5px;
 }
 
-/* NAVIGATION */
-
 nav {
   display: flex;
   justify-content: center;
@@ -70,11 +63,7 @@ nav a {
   letter-spacing: 2px;
 }
 
-nav a:hover {
-  color: #d6b1bd;
-}
-
-/* HERO */
+nav a:hover { color: #d6b1bd; }
 
 .hero {
   text-align: center;
@@ -94,8 +83,6 @@ nav a:hover {
   font-size: 13px;
 }
 
-/* SECTIONS */
-
 section {
   padding: 70px 20px;
   text-align: center;
@@ -108,14 +95,11 @@ section {
   margin-bottom: 45px;
 }
 
-/* PRODUCTS */
+/* COLLECTION */
 
 .products {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 280px)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
   justify-content: center;
   gap: 35px;
   max-width: 1000px;
@@ -135,9 +119,7 @@ section {
   transition: opacity 0.3s;
 }
 
-.product:hover img {
-  opacity: 0.82;
-}
+.product:hover img { opacity: 0.82; }
 
 .product h3 {
   margin-top: 20px;
@@ -146,7 +128,7 @@ section {
   letter-spacing: 3px;
 }
 
-.product .price {
+.price {
   margin-top: 12px;
   color: #d6b1bd;
   font-size: 16px;
@@ -160,85 +142,75 @@ section {
   letter-spacing: 2px;
 }
 
-/* PRODUCT WINDOW */
+/* FULL PRODUCT PAGE */
 
-.product-view {
+#product-page {
   display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0,0,0,0.94);
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  overflow-y: auto;
-}
-
-.product-popup {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  background: #111;
-  border: 1px solid #39342e;
-  padding: 35px 22px;
-  text-align: center;
+  min-height: 75vh;
+  padding: 45px 20px 80px;
+  max-width: 1100px;
   margin: auto;
 }
 
-.product-popup h2 {
-  font-size: 24px;
+.back-link {
+  display: inline-block;
+  color: #c5a875;
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-bottom: 40px;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.product-detail-image {
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  background: #111;
+}
+
+.product-info {
+  text-align: left;
+}
+
+.product-info h2 {
+  font-size: 30px;
   font-weight: normal;
   letter-spacing: 4px;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
-.detail-image {
-  display: block;
-  width: 100%;
-  height: 330px;
-  object-fit: contain;
-  background: #171717;
-}
-
-.close {
-  position: absolute;
-  top: 8px;
-  right: 15px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 32px;
-  cursor: pointer;
+.product-info .price {
+  font-size: 20px;
+  margin-bottom: 30px;
 }
 
 .view-buttons {
   display: flex;
-  justify-content: center;
   gap: 12px;
-  flex-wrap: wrap;
-  margin: 22px 0;
+  margin-top: 30px;
 }
 
 .view-buttons button {
   background: transparent;
   border: 1px solid #c5a875;
   color: #f3eee5;
-  padding: 12px 17px;
-  font-size: 10px;
-  letter-spacing: 1px;
+  padding: 14px 25px;
   cursor: pointer;
+  letter-spacing: 2px;
+  font-size: 11px;
 }
 
 .view-buttons button.active,
 .view-buttons button:hover {
   background: #c5a875;
   color: #080808;
-}
-
-.popup-price {
-  color: #d6b1bd;
-  font-size: 19px;
-  margin-top: 12px;
 }
 
 /* ABOUT */
@@ -253,9 +225,7 @@ section {
 
 /* CONTACT */
 
-.contact p {
-  color: #d0c9bf;
-}
+.contact p { color: #d0c9bf; }
 
 .contact a {
   display: inline-block;
@@ -273,8 +243,6 @@ section {
   color: #080808;
 }
 
-/* FOOTER */
-
 footer {
   text-align: center;
   padding: 30px 15px;
@@ -284,25 +252,26 @@ footer {
   letter-spacing: 3px;
 }
 
-/* MOBILE */
-
-@media (max-width: 500px) {
+@media (max-width: 650px) {
   header h1 {
     font-size: 27px;
     letter-spacing: 6px;
   }
 
-  .hero h2 {
-    font-size: 27px;
+  .hero h2 { font-size: 27px; }
+
+  nav { gap: 20px; }
+
+  .product-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
 
-  nav {
-    gap: 20px;
-  }
+  .product-info { text-align: center; }
 
-  .detail-image {
-    height: 260px;
-  }
+  .view-buttons { justify-content: center; }
+
+  .product-detail-image { max-height: 380px; }
 }
 </style>
 </head>
@@ -310,184 +279,155 @@ footer {
 <body>
 
 <header>
-  <img
-    src="project-roze-logo.webp"
-    alt="PROJECT ROZÉ geit"
-    class="goat-logo"
-  >
-
+  <img src="project-roze-logo.webp"
+       alt="PROJECT ROZÉ goat"
+       class="goat-logo">
   <h1>PROJECT ROZÉ</h1>
   <p class="tagline">EVERYDAY LUXURY.</p>
 </header>
 
 <nav>
-  <a href="#home">HOME</a>
-  <a href="#shop">SHOP</a>
-  <a href="#about">ABOUT US</a>
-  <a href="#contact">CONTACT</a>
+  <a href="#home" onclick="showHome()">HOME</a>
+  <a href="#shop" onclick="showHome()">SHOP</a>
+  <a href="#about" onclick="showHome()">ABOUT US</a>
+  <a href="#contact" onclick="showHome()">CONTACT</a>
 </nav>
 
-<div class="hero" id="home">
-  <h2>EVERYDAY LUXURY</h2>
-  <p>Timeless essentials. Refined simplicity.</p>
-</div>
+<main id="home-page">
 
-<!-- SHOP -->
-
-<section id="shop">
-
-  <h2 class="section-title">OUR COLLECTION</h2>
-
-  <div class="products">
-
-    <div class="product" onclick="openProduct('black')">
-      <img src="black-front.jpg" alt="Black Rosé">
-      <h3>BLACK ROZÉ</h3>
-      <p class="price">€19,95</p>
-      <span class="view-product">VIEW PRODUCT</span>
-    </div>
-
-    <div class="product" onclick="openProduct('grey')">
-      <img src="grey-front.jpg" alt="Grey Rosé">
-      <h3>GREY ROZÉ</h3>
-      <p class="price">€19,95</p>
-      <span class="view-product">VIEW PRODUCT</span>
-    </div>
-
-    <div class="product" onclick="openProduct('blue')">
-      <img src="blue-front.jpg" alt="Blue Rosé">
-      <h3>BLUE ROZÉ</h3>
-      <p class="price">€19,95</p>
-      <span class="view-product">VIEW PRODUCT</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- PRODUCT DETAILS -->
-
-<div
-  id="product-view"
-  class="product-view"
-  onclick="closeOutside(event)"
->
-  <div class="product-popup">
-
-    <button class="close" onclick="closeProduct()">×</button>
-
-    <h2 id="product-name">BLACK ROZÉ</h2>
-
-    <img
-      id="detail-image"
-      class="detail-image"
-      src="black-front.jpg"
-      alt="Productfoto"
-    >
-
-    <div class="view-buttons">
-
-      <button
-        id="front-button"
-        class="active"
-        onclick="showSide('front')"
-      >
-        VOORKANT
-      </button>
-
-      <button
-        id="back-button"
-        onclick="showSide('back')"
-      >
-        BINNENKANT
-      </button>
-
-    </div>
-
-    <p class="popup-price" id="product-price">€19,95</p>
-
-  </div>
-</div>
-
-<!-- ABOUT US -->
-
-<section id="about">
-
-  <h2 class="section-title">ABOUT PROJECT ROZÉ</h2>
-
-  <div class="about">
-
-    <p>
-      PROJECT ROZÉ is a small, independent business
-      built with passion and ambition.
-      Our goal is to bring a touch of everyday luxury
-      into your life through timeless and elegant essentials.
-    </p>
-
-    <p style="margin-top:20px;">
-      As a small business, every customer matters to us.
-      We always do our best to offer our customers
-      the best possible experience and service.
-      Thank you for being part of our journey.
-    </p>
-
+  <div class="hero" id="home">
+    <h2>EVERYDAY LUXURY</h2>
+    <p>Timeless essentials. Refined simplicity.</p>
   </div>
 
-</section>
+  <section id="shop">
+    <h2 class="section-title">OUR COLLECTION</h2>
 
-<!-- CONTACT -->
+    <div class="products">
 
-<section id="contact" class="contact">
+      <div class="product" onclick="openProduct('black')">
+        <img src="black-front.jpg" alt="Black Rosé">
+        <h3>BLACK ROZÉ</h3>
+        <p class="price">€19,95</p>
+        <span class="view-product">VIEW PRODUCT</span>
+      </div>
 
-  <h2 class="section-title">CONTACT</h2>
+      <div class="product" onclick="openProduct('grey')">
+        <img src="grey-front.jpg" alt="Grey Rosé">
+        <h3>GREY ROZÉ</h3>
+        <p class="price">€19,95</p>
+        <span class="view-product">VIEW PRODUCT</span>
+      </div>
 
-  <p>Questions? We would love to hear from you.</p>
+      <div class="product" onclick="openProduct('blue')">
+        <img src="blue-front.jpg" alt="Blue Rosé">
+        <h3>BLUE ROZÉ</h3>
+        <p class="price">€19,95</p>
+        <span class="view-product">VIEW PRODUCT</span>
+      </div>
 
-  <a href="mailto:projectrozemarketing@gmail.com">
-    CONTACT US
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">ABOUT PROJECT ROZÉ</h2>
+    <div class="about">
+      <p>
+        PROJECT ROZÉ is a small, independent business
+        built with passion and ambition. Our goal is to
+        bring a touch of everyday luxury into your life
+        through timeless and elegant essentials.
+      </p>
+      <p style="margin-top:20px;">
+        As a small business, every customer matters to us.
+        We always do our best to offer our customers
+        the best possible experience and service.
+        Thank you for being part of our journey.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">CONTACT</h2>
+    <p>Questions? We would love to hear from you.</p>
+    <a href="mailto:projectrozemarketing@gmail.com">CONTACT US</a>
+    <p style="margin-top:20px;">projectrozemarketing@gmail.com</p>
+  </section>
+
+</main>
+
+<!-- FULL PRODUCT PAGE -->
+
+<div id="product-page">
+
+  <a href="#shop" class="back-link" onclick="showHome()">
+    ← BACK TO COLLECTION
   </a>
 
-  <p style="margin-top:20px;">
-    projectrozemarketing@gmail.com
-  </p>
+  <div class="product-layout">
 
-</section>
+    <img id="product-image"
+         class="product-detail-image"
+         src="black-front.jpg"
+         alt="Product">
+
+    <div class="product-info">
+      <h2 id="product-name">BLACK ROZÉ</h2>
+
+      <p class="price" id="product-price">€19,95</p>
+
+      <p>Everyday essentials. Refined simplicity.</p>
+
+      <div class="view-buttons">
+        <button id="front-button"
+                class="active"
+                onclick="showSide('front')">
+          FRONT
+        </button>
+
+        <button id="back-button"
+                onclick="showSide('back')">
+          BACK
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 <footer>
   PROJECT ROZÉ · EVERYDAY LUXURY.
 </footer>
 
 <script>
-
 const products = {
-
   black: {
     name: "BLACK ROZÉ",
     front: "black-front.jpg",
     back: "black-back.jpg",
     price: "€19,95"
   },
-
   grey: {
     name: "GREY ROZÉ",
     front: "grey-front.jpg",
     back: "grey-back.jpg",
     price: "€19,95"
   },
-
   blue: {
     name: "BLUE ROZÉ",
     front: "blue-front.jpg",
     back: "blue-back.jpg",
     price: "€19,95"
   }
-
 };
 
 let selectedProduct = "black";
 
 function openProduct(color) {
-
   selectedProduct = color;
+
+  document.getElementById("home-page").style.display = "none";
+  document.getElementById("product-page").style.display = "block";
 
   document.getElementById("product-name").textContent =
     products[color].name;
@@ -497,53 +437,34 @@ function openProduct(color) {
 
   showSide("front");
 
-  document.getElementById("product-view").style.display =
-    "flex";
-
+  window.scrollTo(0, 0);
+  history.pushState({ page: "product", color: color }, "", "#" + color);
 }
 
 function showSide(side) {
-
   const product = products[selectedProduct];
 
-  document.getElementById("detail-image").src =
+  document.getElementById("product-image").src =
     product[side];
 
   document.getElementById("front-button").classList.toggle(
-    "active",
-    side === "front"
+    "active", side === "front"
   );
 
   document.getElementById("back-button").classList.toggle(
-    "active",
-    side === "back"
+    "active", side === "back"
   );
-
 }
 
-function closeProduct() {
-
-  document.getElementById("product-view").style.display =
-    "none";
-
+function showHome() {
+  document.getElementById("product-page").style.display = "none";
+  document.getElementById("home-page").style.display = "block";
+  window.scrollTo(0, 0);
 }
 
-function closeOutside(event) {
-
-  if (event.target.id === "product-view") {
-    closeProduct();
-  }
-
-}
-
-document.addEventListener("keydown", function(event) {
-
-  if (event.key === "Escape") {
-    closeProduct();
-  }
-
+window.addEventListener("popstate", function() {
+  showHome();
 });
-
 </script>
 
 </body>
